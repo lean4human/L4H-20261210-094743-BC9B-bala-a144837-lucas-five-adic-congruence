@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $L_0=2$, $L_1=1$ and $L_{k+2}=L_{k+1}+L_k$ for $k\\ge 0$. For $n\\ge 1$, let $a(n)=L_{5^n}$, the sequence in OEIS A144837. Bala gives the equivalent recurrence $a(1)=11$ and\n$$a(n+1)=a(n)^5+5a(n)^3+5a(n)\\qquad(n\\ge 1).$$",
+      "id": "sequence",
+      "lean_fragment": "def balaA144837 : ℕ → ℤ\n  | 0 => 1\n  | n + 1 => balaA144837 n ^ 5 + 5 * balaA144837 n ^ 3 + 5 * balaA144837 n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The congruence is in $\\mathbb{Z}$. The Lean recurrence uses the auxiliary seed $a(0)=1$, which gives the OEIS initial value $a(1)=11$.",
+      "id": "integer_recurrence",
+      "lean_fragment": "def balaA144837 : ℕ → ℤ\n  | 0 => 1\n  | n + 1 => balaA144837 n ^ 5 + 5 * balaA144837 n ^ 3 + 5 * balaA144837 n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every pair of integers $n,r$ with $n\\ge 1$ and $0\\le r\\le n$,",
+      "id": "index_range",
+      "lean_fragment": "∀ (n r : ℕ), 1 ≤ n → r ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a(n+1)\\equiv a(n)\\pmod{5^{n+r+1}}.$$",
+      "id": "consecutive_congruence",
+      "lean_fragment": "(5 : ℤ) ^ (n + r + 1) ∣ balaA144837 (n + 1) - balaA144837 n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-35a8abd5e1efc04c1bef8871823ad5bb00d02ed7",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the integer quintic recurrence and expresses the full conjecture as divisibility of the consecutive difference for every admissible pair.",
+      "credit": "Peter Bala posed the conjecture in the 14 November 2022 FORMULA block of A144837, an entry created by Artur Jasinski. TrureTuring contributors proved the recurrence formulation at the fixed declaration.",
+      "motivation": "The entry gives a Gauss congruence modulo $5^{n+1}$. Bala asks whether consecutive sampled Lucas values agree modulo every power of five from $5^{n+1}$ through $5^{2n+1}$.",
+      "statement": "Let $L_0=2$, $L_1=1$ and $L_{k+2}=L_{k+1}+L_k$ for $k\\ge 0$. For $n\\ge 1$, let $a(n)=L_{5^n}$, the sequence in OEIS A144837. Bala gives the equivalent recurrence $a(1)=11$ and\n$$a(n+1)=a(n)^5+5a(n)^3+5a(n)\\qquad(n\\ge 1).$$\n\nProve that for every pair of integers $n,r$ with $n\\ge 1$ and $0\\le r\\le n$,\n$$a(n+1)\\equiv a(n)\\pmod{5^{n+r+1}}.$$",
+      "title": "Bala’s 5-adic congruence conjecture for the Lucas numbers in OEIS A144837"
+    },
+    "zh": {
+      "contribution": "形式化目标以首项和五次递推确定整数数列，并对全部允许的指标对表达相邻项之差的整除性。",
+      "credit": "Artur Jasinski 创建了 A144837 条目。Peter Bala 于 2022 年 11 月 14 日在 FORMULA 栏提出猜想。TrureTuring 团队在所引固定声明中证明了对应的递推数列命题。",
+      "motivation": "条目把模 $5^{n+1}$ 的同余记作高斯同余的特例。Bala 进一步猜想，相邻的卢卡斯取值在从 $5^{n+1}$ 到 $5^{2n+1}$ 的各个 5 的幂下都同余。",
+      "statement": "设 $L_0=2$、$L_1=1$，且对 $k\\ge 0$ 有 $L_{k+2}=L_{k+1}+L_k$。对 $n\\ge 1$，令 $a(n)=L_{5^n}$，即 OEIS A144837 所列数列。Bala 给出的等价递推为 $a(1)=11$，且\n$$a(n+1)=a(n)^5+5a(n)^3+5a(n)\\qquad(n\\ge 1).$$\n\n证明对满足 $n\\ge 1$ 和 $0\\le r\\le n$ 的所有整数 $n,r$，均有\n$$a(n+1)\\equiv a(n)\\pmod{5^{n+r+1}}.$$",
+      "title": "Bala 的卢卡斯数 5 进同余猜想（OEIS A144837）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-094743-BC9B-bala-a144837-lucas-five-adic-congruence",
+  "review_scope": {
+    "boundary_cases": "The first index is one and both endpoints of r are admitted. The auxiliary seed at zero yields the initial value at one.",
+    "correspondence": {
+      "conclusion": "The congruence says that 5^(n+r+1) divides the integer difference a(n+1)−a(n). The target expresses this divisibility directly.",
+      "correspondence": "Both languages give the same sequence, universal range and modulus. The frozen Lean integer recurrence gives the same first term and step.",
+      "definitions": "The source gives both the sampled Lucas sequence and the quintic recurrence, which determines the same terms from the first OEIS index.",
+      "hypotheses": "The entry starts at n=1. Natural r and the inequality r ≤ n in Lean express the full parameter interval.",
+      "reviewer": "site-review-hoBKf6O_fd28s9689Z1_gpjY1cOFTnlCnx-p0737ZU8",
+      "scope": "The target covers the conjecture in OEIS FORMULA line 259. The residue, limit and strong-divisibility assertions have separate conclusions.",
+      "source_statement": "The frozen manuscript records the conjecture in the 14 November 2022 OEIS A144837 FORMULA block with the source definitions and offset."
+    },
+    "dependencies": "The correspondence uses Bala’s equivalent recurrence and integer divisibility. The proof draft uses the fixed TrureTuring declaration with identical defining equations.",
+    "domains": "The indices are natural numbers, and the recurrence values, consecutive difference and modulus are integers.",
+    "nonvacuity": "The explicit seed and successor step define every term, and the quantified range contains the pair n=1, r=0.",
+    "preparer": "site-publication-35a8abd5e1efc04c1bef8871823ad5bb00d02ed7",
+    "reviewer": "site-review-hoBKf6O_fd28s9689Z1_gpjY1cOFTnlCnx-p0737ZU8",
+    "source_sha256": "ec5b3adf62f6239f035726dac355927e90cb5a6b1d120061410deba278ca3b99",
+    "target_digest": "1661ba141e79fd75c508d7a6dd1952df0736bc3560973ac34fe6e3c7e1cbdce3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "OEIS A144837. FORMULA, Peter Bala’s 14 November 2022 block, “Conjecture: a(n+1) == a(n) (mod 5^(n+r+1)) for n >= r.” The preceding lines give the Lucas representation and the recurrence. OFFSET is 1,1.",
+    "path": "README.md",
+    "prior_credit": "Artur Jasinski authored the sequence entry in 2008. Peter Bala contributed the quintic recurrence and the conjecture on 14 November 2022. His FORMULA block gives the modulus 5^(n+1) for n ≥ 1 as a case of the Gauss congruences. The fixed TrureTuring theorem proves the conjectured family for the integer recurrence, including every index of the entry.",
+    "revision": "35a8abd5e1efc04c1bef8871823ad5bb00d02ed7",
+    "sha256": "ec5b3adf62f6239f035726dac355927e90cb5a6b1d120061410deba278ca3b99"
+  },
+  "source_digest": "ec5b3adf62f6239f035726dac355927e90cb5a6b1d120061410deba278ca3b99",
+  "sources": {
+    "README.md": {
+      "sha256": "ec5b3adf62f6239f035726dac355927e90cb5a6b1d120061410deba278ca3b99"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Bala's quintic recurrence with a seed giving the OEIS initial value 11 at index 1. -/\ndef balaA144837 : ℕ → ℤ\n  | 0 => 1\n  | n + 1 => balaA144837 n ^ 5 + 5 * balaA144837 n ^ 3 + 5 * balaA144837 n\n\n/-- The conjectured congruence on the index range of OEIS A144837. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n r : ℕ), 1 ≤ n → r ≤ n →\n    (5 : ℤ) ^ (n + r + 1) ∣ balaA144837 (n + 1) - balaA144837 n\n",
+    "state": "preparing",
+    "target_digest": "1661ba141e79fd75c508d7a6dd1952df0736bc3560973ac34fe6e3c7e1cbdce3"
+  },
+  "target_id": "proposition"
+}

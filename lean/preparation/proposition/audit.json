@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first index is n=1, where L_5=11. The next term in the entry is 167761, as given by the recurrence at n=1.",
+      "clause": "sequence",
+      "conclusion": "Target lines 4–6 reproduce a(1)=11 and Bala’s step. The initial value and recurrence identify the full sequence on n ≥ 1.",
+      "definitions": "OEIS lines 251 and 253 give L indexed by the entire power 5^n and the equivalent quintic recurrence that Lean uses.",
+      "dependencies": "The correspondence uses the two descriptions in the OEIS FORMULA block and uniqueness from the first term and the successor equation.",
+      "hypotheses": "The stated Lucas initial values and the Lucas recurrence fix L. Bala gives the quintic step with its first value a(1)=11.",
+      "nonvacuity": "Both descriptions define sequences from explicit initial values and forward recurrences, so they specify values on the whole required range.",
+      "quantifiers": "The Lucas recurrence is defined at every nonnegative integer k, and the sampled sequence is defined for every n ≥ 1.",
+      "scope_and_credit": "Artur Jasinski created the entry. Peter Bala gave the Lucas representation and quintic recurrence in the dated FORMULA contribution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The auxiliary value agrees with L_1=1. The July 2026 claim about shifted strong divisibility uses its own zero convention.",
+      "clause": "integer_recurrence",
+      "conclusion": "At n=0 the successor computes 1^5 + 5·1^3 + 5·1 = 11, matching the OEIS first term.",
+      "definitions": "The type ℕ → ℤ sets the index and value domains. The defining clauses give a(0)=1 and the quintic successor expression.",
+      "dependencies": "Natural number recursion defines the sequence. Integer addition, multiplication and powers express the three terms of the successor polynomial.",
+      "hypotheses": "The seed belongs to the definition. The hypothesis 1 ≤ n separately restricts where the congruence must hold.",
+      "nonvacuity": "The integer seed and polynomial successor step give a value at every natural index without any existence premise.",
+      "quantifiers": "The Lean recurrence defines one integer value at every natural index, including the auxiliary zero value.",
+      "scope_and_credit": "Bala’s November 2022 block supplies the value at one. The extension to zero gives the Lean recurrence a uniform successor clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 both r=0 and r=1 are included. For each n, r=0 gives the Gauss modulus and r=n gives the largest modulus.",
+      "clause": "index_range",
+      "conclusion": "The congruence holds throughout this indexed family and retains both n and r in the prescribed modulus.",
+      "definitions": "The offset 1,1 makes one the first OEIS index, and r is the nonnegative integer modulus parameter.",
+      "dependencies": "The range uses the OEIS offset and the bound n ≥ r in the conjecture. The Gauss case records the modulus obtained at r=0.",
+      "hypotheses": "The Lean hypotheses 1 ≤ n and r ≤ n give the stated upper and lower index limits, with 0 ≤ r supplied by the natural type.",
+      "nonvacuity": "The pair n=1, r=1 is allowed, and r=0 is admissible for every n in the sequence range.",
+      "quantifiers": "Both n and r are universal. The bounded integer pairs in both languages coincide with the natural pairs in Target line 10.",
+      "scope_and_credit": "The range preserves Bala’s conjecture throughout the entry. The fixed TrureTuring theorem also covers the recurrence at n=r=0.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At r=0 the exponent is n+1, and at r=n it is 2n+1. At n=1 these give moduli 25 and 125.",
+      "clause": "consecutive_congruence",
+      "conclusion": "Target line 11 makes 5^(n+r+1) the divisor and a(n+1)−a(n) the dividend, expressing the stated consecutive congruence.",
+      "definitions": "Integer congruence modulo a positive integer means the modulus divides the difference. The modulus is 5 raised to n+r+1.",
+      "dependencies": "Mathlib provides powers and integer divisibility. The correspondence uses the standard characterization of integer congruence by a divisible difference.",
+      "hypotheses": "The only restrictions on index pairs are the sequence offset and 0 ≤ r ≤ n. The sequence values are fixed by the defining recurrence.",
+      "nonvacuity": "The allowed pair n=1, r=1 requires divisibility by 125, a positive modulus greater than one.",
+      "quantifiers": "Target line 10 universally quantifies two indices, and the modulus at line 11 depends on both of them.",
+      "scope_and_credit": "The proposition states the positive direction of Bala’s 14 November 2022 conjecture. The cited TrureTuring result proves that direction on the entire range.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "29d269ac12014e987797227219ec37fd935b852b4ad625a587466d61f161d4bc",
+  "repository": "lean4human/L4H-20261210-094743-BC9B-bala-a144837-lucas-five-adic-congruence",
+  "reviewer_operation": "site-review-hoBKf6O_fd28s9689Z1_gpjY1cOFTnlCnx-p0737ZU8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The four anchored clauses account for the Lucas subsequence, the equivalent integer recurrence and its initial term, both universal indices and their bounds, and the consecutive congruence. The offset gives n ≥ 1 and FORMULA line 259 gives the complete exponent n+r+1. The related Gauss congruence, least-residue and limit statements and the July 2026 strong-divisibility assertion have their own source positions.",
+  "source_digest": "ec5b3adf62f6239f035726dac355927e90cb5a6b1d120061410deba278ca3b99",
+  "target_id": "proposition"
+}
