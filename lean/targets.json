@@ -24,6 +24,30 @@
           "value": "取 $r=n$ 时，猜想断言下标分别为 $5^n$ 和 $5^{n+1}$ 的两个卢卡斯数模 $5^{2n+1}$ 同余。条目前一行给出的模数为 $5^{n+1}$。"
         }
       },
+      "review": {
+        "boundary_cases": "The first index is one and both endpoints of r are admitted. The auxiliary seed at zero yields the initial value at one.",
+        "correspondence": {
+          "conclusion": "The congruence says that 5^(n+r+1) divides the integer difference a(n+1)−a(n). The target expresses this divisibility directly.",
+          "correspondence": "Both languages give the same sequence, universal range and modulus. The frozen Lean integer recurrence gives the same first term and step.",
+          "definitions": "The source gives both the sampled Lucas sequence and the quintic recurrence, which determines the same terms from the first OEIS index.",
+          "hypotheses": "The entry starts at n=1. Natural r and the inequality r ≤ n in Lean express the full parameter interval.",
+          "reviewer": "site-review-hoBKf6O_fd28s9689Z1_gpjY1cOFTnlCnx-p0737ZU8",
+          "scope": "The target covers the conjecture in OEIS FORMULA line 259. The residue, limit and strong-divisibility assertions have separate conclusions.",
+          "source_statement": "The frozen manuscript records the conjecture in the 14 November 2022 OEIS A144837 FORMULA block with the source definitions and offset."
+        },
+        "dependencies": "The correspondence uses Bala’s equivalent recurrence and integer divisibility. The proof draft uses the fixed TrureTuring declaration with identical defining equations.",
+        "domains": "The indices are natural numbers, and the recurrence values, consecutive difference and modulus are integers.",
+        "evidence": {
+          "audit_sha256": "d6ac0b7aad57c6e1b5c8e367615350bb12ed5c39b0ae2c3b192fdec7003318f8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "29d269ac12014e987797227219ec37fd935b852b4ad625a587466d61f161d4bc"
+        },
+        "nonvacuity": "The explicit seed and successor step define every term, and the quantified range contains the pair n=1, r=0.",
+        "preparer": "site-publication-35a8abd5e1efc04c1bef8871823ad5bb00d02ed7",
+        "reviewer": "site-review-hoBKf6O_fd28s9689Z1_gpjY1cOFTnlCnx-p0737ZU8",
+        "source_sha256": "ec5b3adf62f6239f035726dac355927e90cb5a6b1d120061410deba278ca3b99",
+        "target_digest": "1661ba141e79fd75c508d7a6dd1952df0736bc3560973ac34fe6e3c7e1cbdce3"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "35a8abd5e1efc04c1bef8871823ad5bb00d02ed7",
         "sha256": "ec5b3adf62f6239f035726dac355927e90cb5a6b1d120061410deba278ca3b99"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1661ba141e79fd75c508d7a6dd1952df0736bc3560973ac34fe6e3c7e1cbdce3"
     }
   }
